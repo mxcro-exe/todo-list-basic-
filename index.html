@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TaskFlow — Premium To‑Do</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">TF</div>
+        <div>
+          <h1>TaskFlow</h1>
+          <p>Premium, local‑first task manager</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="stats" aria-live="polite">
+          <div class="stat">
+            <span class="label">Active</span>
+            <span class="value" id="activeCount">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Completed</span>
+            <span class="value" id="completedCount">0</span>
+          </div>
+        </div>
+
+        <button class="btn icon" id="openSettings" type="button" title="Settings" aria-label="Settings">
+          ⚙
+        </button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Create -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Create task</h2>
+          <span class="hint">Auto‑saved • Offline</span>
+        </div>
+
+        <form id="taskForm" class="form">
+          <label class="field">
+            <span>Title</span>
+            <input id="title" type="text" placeholder="e.g., Prepare quarterly update" required maxlength="120" />
+          </label>
+
+          <label class="field">
+            <span>Notes (optional)</span>
+            <textarea id="notes" rows="3" placeholder="Add details…" maxlength="800"></textarea>
+          </label>
+
+          <div class="row">
+            <label class="field">
+              <span>Priority</span>
+              <select id="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Due date</span>
+              <input id="due" type="date" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Tags (comma separated)</span>
+            <input id="tags" type="text" placeholder="work, personal, finance" maxlength="120" />
+          </label>
+
+          <div class="actions">
+            <button class="btn primary" type="submit">Add task</button>
+            <button class="btn ghost" type="button" id="clearCompleted">Clear completed</button>
+          </div>
+
+          <div class="tips">
+            <span class="kbd">N</span> new task
+            <span class="dot">•</span>
+            <span class="kbd">/</span> search
+            <span class="dot">•</span>
+            Drag to reorder in <b>Manual</b> sort
+          </div>
+        </form>
+      </section>
+
+      <!-- List -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Tasks</h2>
+
+          <div class="toolbar">
+            <div class="seg" role="tablist" aria-label="Filters">
+              <button class="seg-btn active" data-filter="all" type="button">All</button>
+              <button class="seg-btn" data-filter="active" type="button">Active</button>
+              <button class="seg-btn" data-filter="completed" type="button">Completed</button>
+            </div>
+
+            <select id="sortMode" class="select" title="Sort">
+              <option value="manual" selected>Manual</option>
+              <option value="due">Due date</option>
+              <option value="priority">Priority</option>
+              <option value="created">Created</option>
+            </select>
+
+            <input id="search" class="search" type="search" placeholder="Search…" />
+          </div>
+        </div>
+
+        <div id="tagBar" class="tagbar" aria-label="Tag filters"></div>
+
+        <ul id="list" class="list" aria-label="Task list"></ul>
+
+        <div id="emptyState" class="empty hidden">
+          <h3>No tasks found</h3>
+          <p>Add a task or change filter/search/tags.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>TaskFlow • LocalStorage • Import/Export • Undo</span>
+    </footer>
+  </div>
+
+  <!-- Edit modal -->
+  <dialog id="editDialog" class="modal">
+    <form method="dialog" id="editForm" class="modal-body">
+      <div class="modal-head">
+        <h3>Edit task</h3>
+        <button class="icon-btn" value="cancel" aria-label="Close">✕</button>
+      </div>
+
+      <label class="field">
+        <span>Title</span>
+        <input id="editTitle" type="text" required maxlength="120" />
+      </label>
+
+      <label class="field">
+        <span>Notes</span>
+        <textarea id="editNotes" rows="3" maxlength="800"></textarea>
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>Priority</span>
+          <select id="editPriority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Due date</span>
+          <input id="editDue" type="date" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Tags (comma separated)</span>
+        <input id="editTags" type="text" maxlength="120" />
+      </label>
+
+      <div class="subcard">
+        <div class="subhead">
+          <h4>Checklist</h4>
+          <div class="subactions">
+            <input id="newSubtask" class="mini" type="text" placeholder="Add subtask…" maxlength="120" />
+            <button class="btn small" id="addSubtask" type="button">Add</button>
+          </div>
+        </div>
+        <ul id="subtaskList" class="sublist"></ul>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" value="save" id="saveEdit" type="submit">Save</button>
+        <button class="btn ghost" value="cancel" type="submit">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings modal -->
+  <dialog id="settingsDialog" class="modal">
+    <form method="dialog" class="modal-body" id="settingsForm">
+      <div class="modal-head">
+        <h3>Settings</h3>
+        <button class="icon-btn" value="cancel" aria-label="Close">✕</button>
+      </div>
+
+      <div class="settings-grid">
+        <label class="field">
+          <span>Mode</span>
+          <select id="themeMode">
+            <option value="dark" selected>Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Premium palette</span>
+          <select id="accentTheme">
+            <option value="aurora" selected>Aurora (teal/blue)</option>
+            <option value="royal">Royal (blue/violet)</option>
+            <option value="ember">Ember (orange/pink)</option>
+            <option value="forest">Forest (green/teal)</option>
+            <option value="mono">Mono (graphite)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="subcard">
+        <div class="subhead">
+          <h4>Data</h4>
+          <span class="muted">Local only</span>
+        </div>
+        <div class="actions">
+          <button class="btn" id="exportBtn" type="button">Export JSON</button>
+          <label class="btn ghost filelike">
+            Import JSON
+            <input id="importFile" type="file" accept="application/json" hidden>
+          </label>
+          <button class="btn danger" id="wipeAll" type="button">Wipe all</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" value="save" type="submit">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast (Undo) -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <div class="toast-text" id="toastText">Action</div>
+    <button class="btn small" id="undoBtn" type="button">Undo</button>
+    <button class="icon-btn small" id="dismissToast" type="button" aria-label="Dismiss">✕</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
