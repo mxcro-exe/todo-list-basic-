@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="TaskFlow: Premium local-first task manager">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#112240"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="0.55" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="1200" height="360" rx="28"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .float { animation: float 6s ease-in-out infinite; }
+    .late { animation-delay: -3s; }
+    .sweep { stroke-dasharray: 340 420; animation: fill 2s ease-out both; }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+    @keyframes fill { from { stroke-dasharray: 0 420; } }
+    @media (prefers-reduced-motion: reduce) { .float, .sweep { animation: none; } }
+  </style>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="360" fill="url(#bg)"/>
+    <circle class="float" cx="1080" cy="44" r="152" fill="#60a5fa" opacity="0.15"/>
+    <circle class="float late" cx="775" cy="365" r="132" fill="#5eead4" opacity="0.12"/>
+    <circle class="float late" cx="46" cy="24" r="90" fill="#a78bfa" opacity="0.13"/>
+  </g>
+  <text x="72" y="150" font-size="72" font-weight="800" fill="#ffffff">Task<tspan fill="url(#ink)">Flow</tspan></text>
+  <text x="74" y="200" font-size="24" fill="#cbd5e1">Zero-build, local-first task manager with checklists &amp; 5 themes</text>
+  <g font-size="16" font-weight="600" fill="#ffffff" text-anchor="middle">
+    <rect x="74" y="238" width="188" height="40" rx="20" fill="#ffffff" opacity="0.13"/>
+    <text x="168" y="264">Zero-Build Vanilla JS</text>
+    <rect x="276" y="238" width="182" height="40" rx="20" fill="#ffffff" opacity="0.13"/>
+    <text x="367" y="264">LocalStorage + Undo</text>
+    <rect x="472" y="238" width="168" height="40" rx="20" fill="#ffffff" opacity="0.13"/>
+    <text x="556" y="264">5 Accent Palettes</text>
+  </g>
+  <g transform="translate(990 182)">
+    <circle r="92" fill="#ffffff" opacity="0.06"/>
+    <circle class="sweep" r="76" fill="none" stroke="url(#ink)" stroke-width="8" stroke-linecap="round" transform="rotate(-90)"/>
+    <rect x="-44" y="-36" width="88" height="72" rx="14" fill="#0f172a" fill-opacity="0.75" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+    <path d="M-28 -14 L-22 -8 L-12 -18" fill="none" stroke="#5eead4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-2" y="-16" width="32" height="6" rx="3" fill="#e2e8f0" opacity="0.85"/>
+    <circle cx="-20" cy="4" r="5" fill="#60a5fa"/>
+    <rect x="-2" y="1" width="26" height="6" rx="3" fill="#94a3b8" opacity="0.75"/>
+    <circle cx="-20" cy="20" r="5" fill="#a78bfa"/>
+    <rect x="-2" y="17" width="30" height="6" rx="3" fill="#94a3b8" opacity="0.75"/>
+  </g>
+</svg>
